@@ -13,8 +13,9 @@ func main() {
 	for i, days := range periods {
 		ok, msg := loan.ValidatePeriod(days)
 		fmt.Printf("%d) %3d days -> valid=%t (%s)\n", i+1, days, ok, msg)
+		defer fmt.Printf("deferred inside loop: i=%d, days=%d\n", i, days)
 	}
-	reader := "teacher"
+	reader := "guest"
 	switch reader {
 	case "student":
 		fmt.Println("limit: 14 days")
