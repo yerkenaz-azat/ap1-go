@@ -38,3 +38,27 @@ func (c *Catalog) Add(b Book) error {
 	c.byID[b.ID] = len(c.books) - 1
 	return nil
 }
+
+func (c *Catalog) FindByID(id int) (Book, error) {
+	i, ok := c.byID[id]
+	if !ok {
+		return Book{}, fmt.Errorf("find %d: %w", id, ErrNotFound)
+	}
+	return c.books[i], nil
+}
+
+func (c *Catalog) Len() int {
+	return len(c.books)
+}
+
+func (c *Catalog) All() []Book {
+	out := make([]Book, len(c.books))
+	copy(out, c.books)
+	return out
+}
+
+type Finder interface {
+	FindByID(id int) (Book, error)
+}
+
+var _ Finder = (*Catalog)(nil)
