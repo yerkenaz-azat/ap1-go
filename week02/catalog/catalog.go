@@ -1,6 +1,7 @@
 package catalog
 
 import (
+	"errors"
 	"fmt"
 )
 
@@ -14,3 +15,8 @@ type Book struct {
 func (b Book) String() string {
 	return fmt.Sprintf("#%d %s - %s (%d)", b.ID, b.Title, b.Author, b.Year)
 }
+
+var (
+	ErrDuplicateID = errors.New("duplicate book ID")
+	ErrNotFound    = errors.New("book not found")
+)
