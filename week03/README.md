@@ -1,5 +1,7 @@
 # Week 3
 
+We count books published after 2000 in three ways: sequentially, with a worker pool and channels, and with a mutex.
+
 ## Step 7.6: three counts
 ```
 erkenaz@MacBook-Air-Erkenaz week03 % go run .
@@ -73,3 +75,20 @@ racy: 252
 Found 2 data race(s)
 exit status 66
 ```
+
+## Step 7.8: cancel
+```
+erkenaz@MacBook-Air-Erkenaz week03 % go run . -mode=cancel
+counted before stop: true
+error: context canceled
+all workers exited: true
+```
+
+## Explanation
+ 
+## Explanation
+
+The producer closes `jobs` because it is the only goroutine that sends into it.
+No worker can close `results`, since other workers may still be sending, so a coordinator closes it after `wg.Wait()`.
+In `CountMutex`, the mutex protects the line `total++`, so only one goroutine can change the counter at a time.
+When the context is cancelled, `ctx.Done()` is closed: the producer stops and closes `jobs`, and workers exit through `ctx.Done()` or when their `range jobs` loop ends.
